@@ -24,6 +24,30 @@
           "value": "所猜测的有理生成函数给出每个正高度的宽四合法数组计数，并蕴含原文对 $n>6$ 给出的经验递推式。"
         }
       },
+      "review": {
+        "boundary_cases": "The grid uses contained endpoints, height one has horizontal bonds only, and the counting series explicitly has zero constant coefficient.",
+        "correspondence": {
+          "conclusion": "The complete numerator times the formal inverse of the specified denominator equals the rational coefficient series of the counts.",
+          "correspondence": "The source formula is recovered coefficient by coefficient using the same width, anchor, orientation, order, indexing, signed coefficients, and formal inverse.",
+          "definitions": "Cell, rank, Edge, Bond, Earlier, Normal, Legal, a, and A model the grid, ordered colour rules, literal count, and ordinary generating series.",
+          "hypotheses": "Height is positive, width is four, colours are 0 through 7, the top-left colour is zero, and the three bond and three strict precedence conditions all apply.",
+          "reviewer": "site-review-bncyQsU79DyN6Gjb1ieXnibgr0n0cgAc1QEmfvRRFx4",
+          "scope": "The target covers the second FORMULA entry of A233198. This equality also gives the first FORMULA entry’s recurrence for n>6 and the initial coefficients.",
+          "source_statement": "OEIS A233198 NAME defines the literal arrays, OFFSET establishes the first index, and Barker’s second FORMULA entry specifies the full empirical generating function."
+        },
+        "dependencies": "The frozen Target imports Mathlib. The fixed LiteralModel source contains the same eleven definitions after replacing the local qualifier, and PairFibres defines the same proposition and proves generating_function. The pinned proof wrapper cites that declaration directly. Lean elaboration and proof checking are performed by the problem repository CI.",
+        "domains": "Rows use Fin n, columns use Fin 4, colours use Fin 8, and the series equality lives in PowerSeries ℚ.",
+        "evidence": {
+          "audit_sha256": "a043ad8c18768a04ce23b47a3c46479080d17cbca0a4ff3b926764b929a6caf2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6dd52cb9114759db981c76d6da91546836b270495f121cf3b0a920bdbb9073df"
+        },
+        "nonvacuity": "The one-row array 0,1,2,0 satisfies all applicable constraints, and the denominator is a unit with constant coefficient one.",
+        "preparer": "site-publication-d36977555e067a36cea902824f34baa9790eb851",
+        "reviewer": "site-review-bncyQsU79DyN6Gjb1ieXnibgr0n0cgAc1QEmfvRRFx4",
+        "source_sha256": "832d8268b6a58118d858b23f9c88dae91fc74d65451c04bcf166afb6da9d1c4e",
+        "target_digest": "1ab3d6638c5276b561d468b11f81e74cb0244b56c4484a6bf7136044916db010"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "d36977555e067a36cea902824f34baa9790eb851",
         "sha256": "832d8268b6a58118d858b23f9c88dae91fc74d65451c04bcf166afb6da9d1c4e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1ab3d6638c5276b561d468b11f81e74cb0244b56c4484a6bf7136044916db010"
     }
   }
