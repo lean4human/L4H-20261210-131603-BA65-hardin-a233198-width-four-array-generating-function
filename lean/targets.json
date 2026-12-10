@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-131603-BA65-hardin-a233198-width-four-array-generating-function",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ be the number of arrays $f:\\{0,\\ldots,n-1\\}\\times\\{0,1,2,3\\}\\to\\{0,\\ldots,7\\}$ satisfying the following rules.\n\n- $f(0,0)=0$.\n- The pairs of cells $(i,j),(i,j+1)$, $(i,j),(i+1,j)$ and $(i,j+1),(i+1,j)$, whenever both cells lie in the array, have unequal colours whose sum is different from $7$.\n- In strict row-major order (increasing $4i+j$), every occurrence of a colour in $\\{2,3,4,5,6\\}$ requires an earlier occurrence of $1$, every occurrence of a colour in $\\{3,4,5\\}$ requires an earlier occurrence of $2$, and every occurrence of $4$ requires an earlier occurrence of $3$. Colours may be absent.\n\nSet $A(X)=\\sum_{n\\ge 1}a(n)X^n$ in $\\mathbb Q[[X]]$. Prove Barker's empirical generating function\n\n$$A(X)=\\frac{X(11-1760X+99328X^2-3080192X^3+55050240X^4-369098752X^5)}{(1-16X)(1-192X+10240X^2-278528X^3+4194304X^4)}.$$",
+          "title": "Barker's empirical generating function for Hardin's width-four arrays (OEIS A233198)",
+          "value": "The proposed rational series specifies the number of legal width-four arrays at every positive height and implies the empirical recurrence for $n>6$."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下规则的数组 $f:\\{0,\\ldots,n-1\\}\\times\\{0,1,2,3\\}\\to\\{0,\\ldots,7\\}$ 的个数。\n\n- $f(0,0)=0$。\n- 当两个单元格均位于数组内时，单元格对 $(i,j),(i,j+1)$、$(i,j),(i+1,j)$ 和 $(i,j+1),(i+1,j)$ 的颜色互不相同，且其颜色值之和不等于 $7$。\n- 按严格的行优先顺序（即 $4i+j$ 递增），每次出现 $\\{2,3,4,5,6\\}$ 中的颜色之前必须出现过 $1$，每次出现 $\\{3,4,5\\}$ 中的颜色之前必须出现过 $2$，每次出现 $4$ 之前必须出现过 $3$。允许某些颜色不出现。\n\n在 $\\mathbb Q[[X]]$ 中令 $A(X)=\\sum_{n\\ge 1}a(n)X^n$。证明 Barker 给出的经验生成函数\n\n$$A(X)=\\frac{X(11-1760X+99328X^2-3080192X^3+55050240X^4-369098752X^5)}{(1-16X)(1-192X+10240X^2-278528X^3+4194304X^4)}.$$",
+          "title": "Hardin 宽四数组的 Barker 经验生成函数（OEIS A233198）",
+          "value": "所猜测的有理生成函数给出每个正高度的宽四合法数组计数，并蕴含原文对 $n>6$ 给出的经验递推式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Barker"
+        ],
+        "locator": "OEIS A233198, NAME (array rule), OFFSET 1,1, and FORMULA, second entry beginning “Empirical g.f.:” (Colin Barker, 10 October 2018).",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin introduced the sequence in 2013. Colin Barker contributed the empirical generating function in 2018. TrureTuring proves the entire rational formal-power-series identity for the literal count at fixed revision 1161e97e2525bf5f234321685d4420c8c52f30a4 in D5.S3.Combinatorics.TraceAvoidingArrays.ComplementaryPairs.HardinA233198PairFibres.generating_function. Global proof priority is unverified.",
+        "revision": "d36977555e067a36cea902824f34baa9790eb851",
+        "sha256": "832d8268b6a58118d858b23f9c88dae91fc74d65451c04bcf166afb6da9d1c4e"
+      },
+      "state": "preparing",
+      "target_digest": "1ab3d6638c5276b561d468b11f81e74cb0244b56c4484a6bf7136044916db010"
+    }
+  }
 }
