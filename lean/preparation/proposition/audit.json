@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At height one, there is a single row of four cells. At height zero, Legal has no anchor witness and A assigns zero.",
+      "clause": "array-domain",
+      "conclusion": "Together the finite cell and colour types represent every array of the dimensions and alphabet in NAME.",
+      "definitions": "Fin n and Fin 4 index rows and columns starting at zero. Legal takes functions from their product to Fin 8.",
+      "dependencies": "The identical Cell and Legal definitions appear in the recovered HardinA233198LiteralModel.lean at lines 37 and 61–63. The finite types supply every cell and colour.",
+      "hypotheses": "The height is positive, the width is four, and the allowed numerical colour values range from zero through seven.",
+      "nonvacuity": "The single row 0,1,2,0 satisfies the anchor, all contained bonds, and all applicable prerequisites.",
+      "quantifiers": "OEIS NAME defines an array for each positive height n. The series uses the number for every such n.",
+      "scope_and_credit": "These are the width-four arrays defined by R. H. Hardin in A233198 NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same requirement holds at height one. At height zero the existential condition is false.",
+      "clause": "top-left-anchor",
+      "conclusion": "The anchored array assigns colour zero to the cell in row zero and column zero.",
+      "definitions": "The witness h makes row zero a member of Fin n. The second coordinate is column zero in Fin 4.",
+      "dependencies": "The anchor is one conjunct of Legal and is tested together with Normal and the bond conditions.",
+      "hypotheses": "A positive number of rows is required for the top-left cell to exist.",
+      "nonvacuity": "The first row in the first example, 0,1,2,0, is a legal height-one array with the required anchor.",
+      "quantifiers": "For each counted function at each positive height, the anchor constraint applies at one specified cell.",
+      "scope_and_credit": "The top-left condition is part of Hardin’s sequence definition in the OEIS NAME field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last row starts no downward edge, column three starts no rightward horizontal edge, and column zero starts no down-left edge. At height one only horizontal edges remain.",
+      "clause": "contained-bonds",
+      "conclusion": "Every contained pair in the three directions is constrained by Bond. One orientation suffices because Bond is symmetric.",
+      "definitions": "Edge enumerates increasing-column horizontal edges, increasing-row vertical edges, and down-left antidiagonal edges.",
+      "dependencies": "The orientation in Edge works with the symmetric Bond predicate, which Legal tests on each selected ordered pair.",
+      "hypotheses": "Both endpoints are in Fin n × Fin 4. The equalities for their row or column indices impose the specified unit steps.",
+      "nonvacuity": "At height one, the horizontal edges exist and are tested on a legal row such as 0,1,2,0.",
+      "quantifiers": "For all cells v and w in the finite grid, the implication in Legal applies whenever Edge v w holds.",
+      "scope_and_credit": "NAME supplies these horizontal, antidiagonal, and vertical directions for Hardin’s array count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The complement of zero is seven, and both colours remain in the alphabet. The natural sum uses no reduction modulo eight.",
+      "clause": "bond-colours",
+      "conclusion": "The endpoints have distinct colours and y differs from the complement 7−x, equivalent here to x+y differing from seven.",
+      "definitions": "Bond is a conjunction of inequality in Fin 8 and inequality of the sum of the underlying natural-number values to seven.",
+      "dependencies": "The equivalence of the complement form and the sum form uses the bound x≤7 provided by Fin 8.",
+      "hypotheses": "The endpoints have values between zero and seven and satisfy Edge in the context of Legal.",
+      "nonvacuity": "The adjacent pairs of the row 0,1,2,0 have distinct colours and natural sums 1, 3, and 2.",
+      "quantifiers": "For each selected bond and for both of its endpoint colours, the two exclusions hold simultaneously.",
+      "scope_and_credit": "The two colour exclusions translate the adjacency condition in the OEIS NAME field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The top-left cell has no earlier cell. A colour can be absent if no present colour requires it as an earlier witness.",
+      "clause": "row-major-prerequisites",
+      "conclusion": "Each triggered prerequisite colour occurs strictly earlier. At a cell of colour 4 all three implications apply.",
+      "definitions": "Rank 4i+j orders the width-four grid by row then column, and Earlier requires a strictly smaller rank with the stated colour.",
+      "dependencies": "Normal calls Earlier with the width-four rank in Legal. Strict inequality of ranks enforces the original order across rows.",
+      "hypotheses": "An occurrence in 2 through 6 triggers the rule for 1, one in 3 through 5 triggers the rule for 2, and one of 4 triggers the rule for 3.",
+      "nonvacuity": "The row 0,1,2,0 satisfies the requirement for colour 2 and omits colours 3 through 7.",
+      "quantifiers": "Normal tests every cell. Each applicable colour implication asks for an existing witness of the specified predecessor colour.",
+      "scope_and_credit": "The precedence requirements in Hardin’s NAME field apply to occurrences of these three exact colour sets. The examples at lines 252–256 allow unused colours.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no legal array at zero height because the anchor needs a row. A separately sets the coefficient of degree zero to zero.",
+      "clause": "literal-count",
+      "conclusion": "The sequence counts the individual normalized arrays specified by the rules. Its coefficient uses the natural cardinality.",
+      "definitions": "The subtype of functions satisfying Legal has natural cardinality a n, with one element for each such function.",
+      "dependencies": "The function subtype is finite because the grid and alphabet are finite, so Nat.card is the ordinary finite count.",
+      "hypotheses": "Legal combines the anchor, Normal at row-major rank, and the Bond requirement for all contained edges.",
+      "nonvacuity": "A positive-height legal array exists, as shown by the legal row 0,1,2,0 at height one.",
+      "quantifiers": "For each positive n the count ranges over all functions on the finite grid that satisfy every rule.",
+      "scope_and_credit": "This is Hardin’s literal array count in A233198 NAME, with the colour normalization stated there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero coefficient is explicitly zero. Height one corresponds to X to the first power.",
+      "clause": "series-and-offset",
+      "conclusion": "The indexing of the sum and the coefficient function agree, so the linear coefficient is the count at height one.",
+      "definitions": "A is the ordinary formal power series over the rationals with coefficient a n cast to ℚ in every positive degree.",
+      "dependencies": "The model’s lines 65 and 68–69 provide the same Nat.card count and PowerSeries.mk construction as the frozen Target, with zero coefficient at degree zero.",
+      "hypotheses": "The manuscript uses positive heights and records the first sequence index as one in OEIS OFFSET 1,1.",
+      "nonvacuity": "The first coefficient counts legal arrays at height one, represented for example by the row 0,1,2,0.",
+      "quantifiers": "PowerSeries.mk specifies one coefficient at each natural degree, starting with the coefficient at degree zero.",
+      "scope_and_credit": "The indexing comes from A233198 OFFSET and the variable convention from Barker’s empirical ordinary g.f.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerator has zero constant coefficient and a degree-six term with coefficient −369098752.",
+      "clause": "numerator",
+      "conclusion": "Every signed coefficient and exponent in the OEIS numerator is reproduced, including the outer factor of X.",
+      "definitions": "It is X times the polynomial with coefficient vector 11, −1760, 99328, −3080192, 55050240, −369098752.",
+      "dependencies": "The ring operations on PowerSeries ℚ interpret the integer literals, powers, and multiplication by X.",
+      "hypotheses": "The variable belongs to PowerSeries ℚ, where the signed integers and powers are interpreted coefficientwise.",
+      "nonvacuity": "The coefficient eleven at degree one keeps the numerator nonzero and agrees with the first A233198 term.",
+      "quantifiers": "The numerator is a single polynomial in the formal variable and is specified at every degree.",
+      "scope_and_credit": "The numerator is Barker’s contribution in A233198 FORMULA, second entry, dated 10 October 2018.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inverse has constant coefficient one. Positive powers of X do not contribute to either factor’s constant coefficient.",
+      "clause": "denominator-and-inverse",
+      "conclusion": "Lean reproduces both signed polynomials, and the product is a unit so its formal inverse represents the quotient.",
+      "definitions": "The factors have coefficient vectors (1, −16) and (1, −192, 10240, −278528, 4194304).",
+      "dependencies": "The expression uses Mathlib power series operations. Formal inversion is justified by the nonzero constant coefficient.",
+      "hypotheses": "The coefficients lie in ℚ and each factor has constant coefficient one, giving product constant coefficient one.",
+      "nonvacuity": "The constant coefficient one verifies the unit condition directly for the displayed polynomial.",
+      "quantifiers": "The same displayed denominator and formal inverse apply to the equality of complete series.",
+      "scope_and_credit": "The factors are from Barker’s second FORMULA entry. The constant coefficient explains their formal interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "It includes the zero coefficient and the height-one term. The degree-six numerator includes the initial boundary of the recurrence.",
+      "clause": "full-identity",
+      "conclusion": "The proposition affirms Barker’s full rational generating-function equality in the positive proof direction.",
+      "definitions": "The left side is the literal array series. The right side multiplies the specified numerator by the inverse of the specified denominator.",
+      "dependencies": "The recovered literal-model definitions at lines 37–79 agree after local qualification is removed. The theorem proposition GeneratingFunction at line 29 unfolds to the same equality, and generating_function at lines 380–442 proves it.",
+      "hypotheses": "The array rules determine the count and the constant term of the denominator makes the quotient well-defined over ℚ.",
+      "nonvacuity": "The array family has concrete legal height-one members, and equality forces its coefficient to agree with the rational series.",
+      "quantifiers": "The fixed proposition is one equality of formal series and thereby covers every coefficient at once.",
+      "scope_and_credit": "Hardin supplied the count and Barker supplied the empirical formula. The subsequent proof is attributed to its fixed TrureTuring declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6dd52cb9114759db981c76d6da91546836b270495f121cf3b0a920bdbb9073df",
+  "repository": "lean4human/L4H-20261210-131603-BA65-hardin-a233198-width-four-array-generating-function",
+  "reviewer_operation": "site-review-bncyQsU79DyN6Gjb1ieXnibgr0n0cgAc1QEmfvRRFx4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original NAME field (HTML line 131) supplies the width-four grid, eight colours, anchor, exact three bond directions, inequality and complement exclusion, and the three row-major prerequisites. OFFSET at line 184 gives first index one. Both languages and the frozen target reproduce every signed coefficient and exponent of Barker’s empirical formula at line 234. Its numerator has degree six and its denominator has constant coefficient one. Expanding the denominator yields the first FORMULA entry’s recurrence for n>6, and the source’s six initial values with zero constant coefficient recover the numerator. The literal model recovered at the fixed revision agrees definition by definition, and the cited positive theorem proves precisely the complete formal-series proposition.",
+  "source_digest": "832d8268b6a58118d858b23f9c88dae91fc74d65451c04bcf166afb6da9d1c4e",
+  "target_id": "proposition"
+}
