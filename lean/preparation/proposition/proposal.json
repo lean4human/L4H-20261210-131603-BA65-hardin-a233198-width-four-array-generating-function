@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be the number of arrays $f:\\{0,\\ldots,n-1\\}\\times\\{0,1,2,3\\}\\to\\{0,\\ldots,7\\}$ satisfying the following rules.",
+      "id": "array-domain",
+      "lean_fragment": "abbrev HardinA233198Target.Cell (n : ℕ) := Fin n × Fin 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$f(0,0)=0$.",
+      "id": "top-left-anchor",
+      "lean_fragment": "(∃ h : 0 < n, f (⟨0, h⟩, 0) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pairs of cells $(i,j),(i,j+1)$, $(i,j),(i+1,j)$ and $(i,j+1),(i+1,j)$, whenever both cells lie in the array,",
+      "id": "contained-bonds",
+      "lean_fragment": "def HardinA233198Target.Edge {n : ℕ} (v w : HardinA233198Target.Cell n) : Prop :=\n  (v.1 = w.1 ∧ w.2.val = v.2.val + 1) ∨\n  (w.1.val = v.1.val + 1 ∧ v.2 = w.2) ∨\n  (w.1.val = v.1.val + 1 ∧ v.2.val = w.2.val + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "have unequal colours whose sum is different from $7$.",
+      "id": "bond-colours",
+      "lean_fragment": "def HardinA233198Target.Bond (x y : Fin 8) : Prop := x ≠ y ∧ x.val + y.val ≠ 7",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In strict row-major order (increasing $4i+j$), every occurrence of a colour in $\\{2,3,4,5,6\\}$ requires an earlier occurrence of $1$, every occurrence of a colour in $\\{3,4,5\\}$ requires an earlier occurrence of $2$, and every occurrence of $4$ requires an earlier occurrence of $3$. Colours may be absent.",
+      "id": "row-major-prerequisites",
+      "lean_fragment": "def HardinA233198Target.rank {n : ℕ} (v : HardinA233198Target.Cell n) : ℕ := 4 * v.1.val + v.2.val\n\ndef HardinA233198Target.Edge {n : ℕ} (v w : HardinA233198Target.Cell n) : Prop :=\n  (v.1 = w.1 ∧ w.2.val = v.2.val + 1) ∨\n  (w.1.val = v.1.val + 1 ∧ v.2 = w.2) ∨\n  (w.1.val = v.1.val + 1 ∧ v.2.val = w.2.val + 1)\n\ndef HardinA233198Target.Bond (x y : Fin 8) : Prop := x ≠ y ∧ x.val + y.val ≠ 7\n\ndef HardinA233198Target.Earlier {V : Type*} (r : V → ℕ) (f : V → Fin 8) (v : V)\n    (c : Fin 8) : Prop := ∃ w, r w < r v ∧ f w = c\n\ndef HardinA233198Target.Normal {V : Type*} (r : V → ℕ) (f : V → Fin 8) : Prop :=\n  ∀ v,\n    (2 ≤ (f v).val ∧ (f v).val ≤ 6 → HardinA233198Target.Earlier r f v 1) ∧\n    (f v = 3 ∨ f v = 4 ∨ f v = 5 → HardinA233198Target.Earlier r f v 2) ∧\n    (f v = 4 → HardinA233198Target.Earlier r f v 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $a(n)$ be the number of arrays $f:\\{0,\\ldots,n-1\\}\\times\\{0,1,2,3\\}\\to\\{0,\\ldots,7\\}$ satisfying the following rules.",
+      "id": "literal-count",
+      "lean_fragment": "def HardinA233198Target.Legal {n : ℕ} (f : HardinA233198Target.Cell n → Fin 8) : Prop :=\n  (∃ h : 0 < n, f (⟨0, h⟩, 0) = 0) ∧ HardinA233198Target.Normal HardinA233198Target.rank f ∧\n    ∀ v w, HardinA233198Target.Edge v w → HardinA233198Target.Bond (f v) (f w)\n\nnoncomputable def HardinA233198Target.a (n : ℕ) : ℕ := Nat.card {f : HardinA233198Target.Cell n → Fin 8 // HardinA233198Target.Legal f}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $A(X)=\\sum_{n\\ge 1}a(n)X^n$ in $\\mathbb Q[[X]]$.",
+      "id": "series-and-offset",
+      "lean_fragment": "noncomputable def HardinA233198Target.A : PowerSeries ℚ :=\n  PowerSeries.mk fun n => if n = 0 then 0 else (HardinA233198Target.a n : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(X)=\\frac{X(11-1760X+99328X^2-3080192X^3+55050240X^4-369098752X^5)}{(1-16X)(1-192X+10240X^2-278528X^3+4194304X^4)}.$$",
+      "id": "numerator",
+      "lean_fragment": "noncomputable def HardinA233198Target.numerator : PowerSeries ℚ :=\n  PowerSeries.X * (11 - 1760 * PowerSeries.X + 99328 * PowerSeries.X ^ 2 -\n    3080192 * PowerSeries.X ^ 3 + 55050240 * PowerSeries.X ^ 4 -\n    369098752 * PowerSeries.X ^ 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(X)=\\frac{X(11-1760X+99328X^2-3080192X^3+55050240X^4-369098752X^5)}{(1-16X)(1-192X+10240X^2-278528X^3+4194304X^4)}.$$",
+      "id": "denominator-and-inverse",
+      "lean_fragment": "noncomputable def HardinA233198Target.denominator : PowerSeries ℚ :=\n  (1 - 16 * PowerSeries.X) *\n    (1 - 192 * PowerSeries.X + 10240 * PowerSeries.X ^ 2 -\n      278528 * PowerSeries.X ^ 3 + 4194304 * PowerSeries.X ^ 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(X)=\\frac{X(11-1760X+99328X^2-3080192X^3+55050240X^4-369098752X^5)}{(1-16X)(1-192X+10240X^2-278528X^3+4194304X^4)}.$$",
+      "id": "full-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  HardinA233198Target.A = HardinA233198Target.numerator * HardinA233198Target.denominator⁻¹",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d36977555e067a36cea902824f34baa9790eb851",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a single formal power series identity, including the height-one coefficient and the boundary terms of the empirical recurrence.",
+      "credit": "R. H. Hardin defined the sequence in 2013. Colin Barker contributed the empirical generating function in 2018. The fixed TrureTuring declaration is the later formal proof reference.",
+      "motivation": "The OEIS entry gives a proposed closed rational generating function for the counts of width-four arrays of each positive height.",
+      "statement": "For each positive integer $n$, let $a(n)$ be the number of arrays $f:\\{0,\\ldots,n-1\\}\\times\\{0,1,2,3\\}\\to\\{0,\\ldots,7\\}$ satisfying the following rules.\n\n- $f(0,0)=0$.\n- The pairs of cells $(i,j),(i,j+1)$, $(i,j),(i+1,j)$ and $(i,j+1),(i+1,j)$, whenever both cells lie in the array, have unequal colours whose sum is different from $7$.\n- In strict row-major order (increasing $4i+j$), every occurrence of a colour in $\\{2,3,4,5,6\\}$ requires an earlier occurrence of $1$, every occurrence of a colour in $\\{3,4,5\\}$ requires an earlier occurrence of $2$, and every occurrence of $4$ requires an earlier occurrence of $3$. Colours may be absent.\n\nSet $A(X)=\\sum_{n\\ge 1}a(n)X^n$ in $\\mathbb Q[[X]]$. Prove Barker's empirical generating function\n\n$$A(X)=\\frac{X(11-1760X+99328X^2-3080192X^3+55050240X^4-369098752X^5)}{(1-16X)(1-192X+10240X^2-278528X^3+4194304X^4)}.$$",
+      "title": "Barker's empirical generating function for Hardin's width-four arrays (OEIS A233198)"
+    },
+    "zh": {
+      "contribution": "冻结目标要求证明完整的形式幂级数等式，覆盖高度一的系数和经验递推式所需的起始项。",
+      "credit": "R. H. Hardin 于 2013 年给出数列定义，Colin Barker 于 2018 年给出经验生成函数。后续形式化解答引用 TrureTuring 的固定声明。",
+      "motivation": "OEIS 条目给出适用于所有正高度的宽四数组计数的经验有理生成函数。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下规则的数组 $f:\\{0,\\ldots,n-1\\}\\times\\{0,1,2,3\\}\\to\\{0,\\ldots,7\\}$ 的个数。\n\n- $f(0,0)=0$。\n- 当两个单元格均位于数组内时，单元格对 $(i,j),(i,j+1)$、$(i,j),(i+1,j)$ 和 $(i,j+1),(i+1,j)$ 的颜色互不相同，且其颜色值之和不等于 $7$。\n- 按严格的行优先顺序（即 $4i+j$ 递增），每次出现 $\\{2,3,4,5,6\\}$ 中的颜色之前必须出现过 $1$，每次出现 $\\{3,4,5\\}$ 中的颜色之前必须出现过 $2$，每次出现 $4$ 之前必须出现过 $3$。允许某些颜色不出现。\n\n在 $\\mathbb Q[[X]]$ 中令 $A(X)=\\sum_{n\\ge 1}a(n)X^n$。证明 Barker 给出的经验生成函数\n\n$$A(X)=\\frac{X(11-1760X+99328X^2-3080192X^3+55050240X^4-369098752X^5)}{(1-16X)(1-192X+10240X^2-278528X^3+4194304X^4)}.$$",
+      "title": "Hardin 宽四数组的 Barker 经验生成函数（OEIS A233198）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-131603-BA65-hardin-a233198-width-four-array-generating-function",
+  "review_scope": {
+    "boundary_cases": "The grid uses contained endpoints, height one has horizontal bonds only, and the counting series explicitly has zero constant coefficient.",
+    "correspondence": {
+      "conclusion": "The complete numerator times the formal inverse of the specified denominator equals the rational coefficient series of the counts.",
+      "correspondence": "The source formula is recovered coefficient by coefficient using the same width, anchor, orientation, order, indexing, signed coefficients, and formal inverse.",
+      "definitions": "Cell, rank, Edge, Bond, Earlier, Normal, Legal, a, and A model the grid, ordered colour rules, literal count, and ordinary generating series.",
+      "hypotheses": "Height is positive, width is four, colours are 0 through 7, the top-left colour is zero, and the three bond and three strict precedence conditions all apply.",
+      "reviewer": "site-review-bncyQsU79DyN6Gjb1ieXnibgr0n0cgAc1QEmfvRRFx4",
+      "scope": "The target covers the second FORMULA entry of A233198. This equality also gives the first FORMULA entry’s recurrence for n>6 and the initial coefficients.",
+      "source_statement": "OEIS A233198 NAME defines the literal arrays, OFFSET establishes the first index, and Barker’s second FORMULA entry specifies the full empirical generating function."
+    },
+    "dependencies": "The frozen Target imports Mathlib. The fixed LiteralModel source contains the same eleven definitions after replacing the local qualifier, and PairFibres defines the same proposition and proves generating_function. The pinned proof wrapper cites that declaration directly. Lean elaboration and proof checking are performed by the problem repository CI.",
+    "domains": "Rows use Fin n, columns use Fin 4, colours use Fin 8, and the series equality lives in PowerSeries ℚ.",
+    "nonvacuity": "The one-row array 0,1,2,0 satisfies all applicable constraints, and the denominator is a unit with constant coefficient one.",
+    "preparer": "site-publication-d36977555e067a36cea902824f34baa9790eb851",
+    "reviewer": "site-review-bncyQsU79DyN6Gjb1ieXnibgr0n0cgAc1QEmfvRRFx4",
+    "source_sha256": "832d8268b6a58118d858b23f9c88dae91fc74d65451c04bcf166afb6da9d1c4e",
+    "target_digest": "1ab3d6638c5276b561d468b11f81e74cb0244b56c4484a6bf7136044916db010"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "OEIS A233198, NAME (array rule), OFFSET 1,1, and FORMULA, second entry beginning “Empirical g.f.:” (Colin Barker, 10 October 2018).",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin introduced the sequence in 2013. Colin Barker contributed the empirical generating function in 2018. TrureTuring proves the entire rational formal-power-series identity for the literal count at fixed revision 1161e97e2525bf5f234321685d4420c8c52f30a4 in D5.S3.Combinatorics.TraceAvoidingArrays.ComplementaryPairs.HardinA233198PairFibres.generating_function. Global proof priority is unverified.",
+    "revision": "d36977555e067a36cea902824f34baa9790eb851",
+    "sha256": "832d8268b6a58118d858b23f9c88dae91fc74d65451c04bcf166afb6da9d1c4e"
+  },
+  "source_digest": "832d8268b6a58118d858b23f9c88dae91fc74d65451c04bcf166afb6da9d1c4e",
+  "sources": {
+    "README.md": {
+      "sha256": "832d8268b6a58118d858b23f9c88dae91fc74d65451c04bcf166afb6da9d1c4e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev HardinA233198Target.Cell (n : ℕ) := Fin n × Fin 4\n\ndef HardinA233198Target.rank {n : ℕ} (v : HardinA233198Target.Cell n) : ℕ := 4 * v.1.val + v.2.val\n\ndef HardinA233198Target.Edge {n : ℕ} (v w : HardinA233198Target.Cell n) : Prop :=\n  (v.1 = w.1 ∧ w.2.val = v.2.val + 1) ∨\n  (w.1.val = v.1.val + 1 ∧ v.2 = w.2) ∨\n  (w.1.val = v.1.val + 1 ∧ v.2.val = w.2.val + 1)\n\ndef HardinA233198Target.Bond (x y : Fin 8) : Prop := x ≠ y ∧ x.val + y.val ≠ 7\n\ndef HardinA233198Target.Earlier {V : Type*} (r : V → ℕ) (f : V → Fin 8) (v : V)\n    (c : Fin 8) : Prop := ∃ w, r w < r v ∧ f w = c\n\ndef HardinA233198Target.Normal {V : Type*} (r : V → ℕ) (f : V → Fin 8) : Prop :=\n  ∀ v,\n    (2 ≤ (f v).val ∧ (f v).val ≤ 6 → HardinA233198Target.Earlier r f v 1) ∧\n    (f v = 3 ∨ f v = 4 ∨ f v = 5 → HardinA233198Target.Earlier r f v 2) ∧\n    (f v = 4 → HardinA233198Target.Earlier r f v 3)\n\ndef HardinA233198Target.Legal {n : ℕ} (f : HardinA233198Target.Cell n → Fin 8) : Prop :=\n  (∃ h : 0 < n, f (⟨0, h⟩, 0) = 0) ∧ HardinA233198Target.Normal HardinA233198Target.rank f ∧\n    ∀ v w, HardinA233198Target.Edge v w → HardinA233198Target.Bond (f v) (f w)\n\nnoncomputable def HardinA233198Target.a (n : ℕ) : ℕ := Nat.card {f : HardinA233198Target.Cell n → Fin 8 // HardinA233198Target.Legal f}\n\nnoncomputable def HardinA233198Target.A : PowerSeries ℚ :=\n  PowerSeries.mk fun n => if n = 0 then 0 else (HardinA233198Target.a n : ℚ)\n\nnoncomputable def HardinA233198Target.numerator : PowerSeries ℚ :=\n  PowerSeries.X * (11 - 1760 * PowerSeries.X + 99328 * PowerSeries.X ^ 2 -\n    3080192 * PowerSeries.X ^ 3 + 55050240 * PowerSeries.X ^ 4 -\n    369098752 * PowerSeries.X ^ 5)\n\nnoncomputable def HardinA233198Target.denominator : PowerSeries ℚ :=\n  (1 - 16 * PowerSeries.X) *\n    (1 - 192 * PowerSeries.X + 10240 * PowerSeries.X ^ 2 -\n      278528 * PowerSeries.X ^ 3 + 4194304 * PowerSeries.X ^ 4)\n\ndef wishpool_target_prop : Prop :=\n  HardinA233198Target.A = HardinA233198Target.numerator * HardinA233198Target.denominator⁻¹\n",
+    "state": "preparing",
+    "target_digest": "1ab3d6638c5276b561d468b11f81e74cb0244b56c4484a6bf7136044916db010"
+  },
+  "target_id": "proposition"
+}
